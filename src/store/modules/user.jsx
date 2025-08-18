@@ -4,12 +4,15 @@ import { request } from "@/utils";
 const loginStore = createSlice({
   name: 'user',
   initialState:{
-    token:''
+    // 先从本地取，取不到再初始化
+    token: localStorage.getItem('token_key') || ''
   },
   // 同步处理方法
   reducers: {
     setToken (state,action) {
       state.token = action.payload
+      // 存一份到本地
+      localStorage.setItem('token_key',action.payload)
     }
   }
 })
