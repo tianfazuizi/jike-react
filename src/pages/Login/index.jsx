@@ -1,12 +1,21 @@
-import { Card, Form, Input, Button } from "antd"
+import { Card, Form, Input, Button, message } from "antd"
 import logo from '@/assets/logo.png'
 import './index.scss'
+import { fetchUser } from "@/store/modules/user"
+import { useDispatch } from "react-redux"
+import { useNavigate } from "react-router-dom"
 
 const Login = () => {
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
   // 获取表单数据
-  const onFinish = (values) => {
+  const onFinish = async (values) => {
     console.log(values);
-    
+    await dispatch(fetchUser(values))
+    // 成功后跳转
+    navigate('/')
+    // 提示下用户
+    message.success('登录成功')
   }
   return (
     <div className="login">
