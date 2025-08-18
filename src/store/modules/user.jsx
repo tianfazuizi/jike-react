@@ -1,18 +1,19 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { request } from "@/utils";
+import { request } from "@/utils/index";
+import { setToken as _setToken, getToken } from "@/utils/index";
 
 const loginStore = createSlice({
   name: 'user',
   initialState:{
     // 先从本地取，取不到再初始化
-    token: localStorage.getItem('token_key') || ''
+    token: getToken() || ''
   },
   // 同步处理方法
   reducers: {
     setToken (state,action) {
       state.token = action.payload
       // 存一份到本地
-      localStorage.setItem('token_key',action.payload)
+      _setToken(action.payload)
     }
   }
 })

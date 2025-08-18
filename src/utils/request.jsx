@@ -1,4 +1,5 @@
 import axios from "axios";
+import { getToken } from ".";
 
 const request = axios.create({
   baseURL:'http://geek.itheima.net/v1_0',
@@ -8,6 +9,11 @@ const request = axios.create({
 // 添加请求拦截器
 // 在请求发送之前做拦截 插入一些自定义的配置 【参数设置】
 request.interceptors.request.use((config)=> {
+  const token = getToken()
+  if(token) {
+    // 配置请求头
+    config.headers.Authorization = `Bearer ${token}` 
+  }
     return config
   }, (error)=> {
     return Promise.reject(error)
