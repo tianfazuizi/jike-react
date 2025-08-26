@@ -3,7 +3,7 @@ import  { HomeOutlined, FileTextOutlined, EditOutlined, LogoutOutlined } from '@
 import React from "react"
 import { Layout, Menu, Popconfirm } from 'antd'
 import './index.scss'
-import { Outlet, useNavigate } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 
 const { Header, Content, Sider } = Layout;
 const items = [
@@ -15,12 +15,12 @@ const items = [
   },
   {
     label: '文章管理',
-    key: 'article',
+    key: '/article',
     icon: <FileTextOutlined/>
   },
   {
     label: '创建文章',
-    key: 'publish',
+    key: '/publish',
     icon: <EditOutlined/>
   },
 ]
@@ -31,6 +31,9 @@ const JikeLayout = () => {
   const onMenuClick = (router) => {
     navigate(router.key)
   }
+  // 获取当前路由信息
+  const location = useLocation()
+  const selectedKey = location.pathname
   return (
     <Layout>
       <Header style={{ display: 'flex', alignItems: 'center' }}>
@@ -51,7 +54,8 @@ const JikeLayout = () => {
             mode="inline"
             theme='dark'
             onClick={onMenuClick}
-            defaultSelectedKeys={['1']}
+            // 当前选中的菜单项
+            selectedKeys={selectedKey}
             style={{ height: '100%', borderInlineEnd: 0 }}
             items={items}
           />
