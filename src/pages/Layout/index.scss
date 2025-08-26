@@ -1,0 +1,27 @@
+// 强制让所有 Ant Design的Layout 组件默认占满父容器的高度
+.ant-layout {
+  height: 100%;
+}
+
+.logo{
+  width: 200px;
+  height: 60px;
+  background: url('@/assets/logo.png') no-repeat center / 160px auto;
+}
+
+.user-info {
+  display: flex;
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding-right: 20px;
+  .user {
+    color: white;
+    margin-right: 20px;
+  }
+  .tuichu {
+    color: white;
+    // 鼠标悬停时变为手型
+    cursor: pointer;
+  }
+}
