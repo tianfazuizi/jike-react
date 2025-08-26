@@ -13,7 +13,7 @@ const router = createBrowserRouter([
     element:<AuthRouter><JikeLayout/></AuthRouter>,
     children:[
       {
-        path:'home',
+        index:true,
         element:<Home/>
       },
       {
