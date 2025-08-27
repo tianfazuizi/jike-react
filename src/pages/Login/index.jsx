@@ -10,7 +10,6 @@ const Login = () => {
   const navigate = useNavigate()
   // 获取表单数据
   const onFinish = async (values) => {
-    console.log(values);
     await dispatch(fetchUser(values))
     // 成功后跳转
     navigate('/')

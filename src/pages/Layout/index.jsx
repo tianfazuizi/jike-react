@@ -1,11 +1,11 @@
 // antd提供的图标
 import  { HomeOutlined, FileTextOutlined, EditOutlined, LogoutOutlined } from '@ant-design/icons';
 import React, { useEffect } from "react"
-import { Layout, Menu, Popconfirm } from 'antd'
+import { Layout, Menu, message, Popconfirm } from 'antd'
 import './index.scss'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchUserInfo } from '@/store/modules/user';
+import { fetchUserInfo, clearUserInfo } from '@/store/modules/user';
 
 const { Header, Content, Sider } = Layout;
 const items = [
@@ -42,7 +42,12 @@ const JikeLayout = () => {
     dispatch(fetchUserInfo())
   },[dispatch]) 
   const name = useSelector(state => state.user.userInfo.name)
-  
+  // 退出登录 → 确认函数
+  const onconfirm = () => {
+    dispatch(clearUserInfo())
+    navigate('/login')
+    message.success('退出登录')
+  }
   return (
     <Layout>
       <Header style={{ display: 'flex', alignItems: 'center' }}>
@@ -50,7 +55,7 @@ const JikeLayout = () => {
         <div className="user-info">
           <div className="user">{name}</div>
           <div className="tuichu">
-            <Popconfirm title = '是否确认退出' okText = '确认'cancelText = '取消'>
+            <Popconfirm title = '是否确认退出' okText = '确认'cancelText = '取消' onConfirm={onconfirm}>
               <LogoutOutlined/> 退出
             </Popconfirm>
           </div>

@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { request } from "@/utils/index";
+import { removeToken, request } from "@/utils/index";
 import { setToken as _setToken, getToken } from "@/utils/index";
 
 const loginStore = createSlice({
@@ -18,11 +18,17 @@ const loginStore = createSlice({
     },
     setUserInfo (state,action) {
       state.userInfo = action.payload
+    },
+    // 清除个人信息
+    clearUserInfo (state) {
+      state.token = ''
+      state.userInfo = {}
+      removeToken()
     }
   }
 })
 
-const {setToken, setUserInfo} = loginStore.actions;
+const {setToken, setUserInfo, clearUserInfo} = loginStore.actions;
 // 异步请求
 const fetchUser = (loginForm) => {
   return async (dispatch) => {
@@ -43,6 +49,6 @@ const fetchUserInfo = () => {
 
 const userReducer = loginStore.reducer;
 // 按需导出处理方法
-export {setToken, fetchUserInfo, fetchUser};
+export {setToken, fetchUserInfo, fetchUser, clearUserInfo};
 // 默认导出
 export default userReducer;
