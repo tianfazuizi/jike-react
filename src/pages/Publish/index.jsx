@@ -3,8 +3,21 @@ import { Link } from "react-router-dom"
 import './index.scss'
 import ReactQuill from 'react-quill'
 import "react-quill/dist/quill.snow.css";
+import { getChannelsApi } from "@/apis/article";
+import { useEffect, useState } from "react";
 
 const Publish = () => {
+  // 获取频道列表
+  const [channelsList,setChannelsList] = useState([])
+  useEffect(() => {
+    // 封装函数，在函数体内调用接口
+    const getChannelsList = async () => {
+      const res = await getChannelsApi()
+      setChannelsList(res.data.channels)
+    }
+    getChannelsList()
+  },[])
+
 
   return (
     <div className="publish">
@@ -40,10 +53,10 @@ const Publish = () => {
             ]}
           >
             {/* 下拉菜单选择频道 */}
-            <Select size="large" placeholder="请选择文章频道" style={{ width: 400 }}
-              options={[
-                {value:0}
-              ]}
+            <Select size="large" placeholder="请选择文章频道" style={{ width: 400 }} 
+              options={ channelsList.map(item => ({
+                value:item.id, label:item.name
+              }))}
             />
           </Form.Item>
 
