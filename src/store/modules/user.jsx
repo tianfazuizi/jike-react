@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { removeToken, request } from "@/utils/index";
 import { setToken as _setToken, getToken } from "@/utils/index";
+import { loginApi, getProfileApi } from "@/apis/user";
 
 const loginStore = createSlice({
   name: 'user',
@@ -29,11 +30,11 @@ const loginStore = createSlice({
 })
 
 const {setToken, setUserInfo, clearUserInfo} = loginStore.actions;
-// 异步请求
+// 请求登录，异步请求
 const fetchUser = (loginForm) => {
   return async (dispatch) => {
     // 发送异步请求
-    const res = await request.post('/authorizations',loginForm)
+    const res = await loginApi(loginForm)
     // 提交同步action 进行token的存入
     dispatch(setToken(res.data.token))
   }
@@ -42,7 +43,7 @@ const fetchUser = (loginForm) => {
 // 获取用户个人信息的异步
 const fetchUserInfo = () => {
   return async (dispatch) => {
-    const res = await request.get('/user/profile')
+    const res = await getProfileApi()
     dispatch(setUserInfo(res.data))
   }
 }
