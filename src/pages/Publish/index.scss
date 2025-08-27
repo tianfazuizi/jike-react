@@ -1,0 +1,20 @@
+.publish {
+  position: relative;
+}
+
+// 对卡片式上传列表做尺寸调整
+.ant-upload-list {
+  // 已上传文件的预览文件卡片容器
+  .ant-upload-list-picture-card-container,
+  // 点击上传的按钮
+  .ant-upload-select {
+    width: 146px;
+    height: 146px;
+  }
+}
+// 富文本高度
+.publish-quill {
+  .ql-editor {
+    min-height: 300px;
+  }
+}
