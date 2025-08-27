@@ -6,7 +6,8 @@ const loginStore = createSlice({
   name: 'user',
   initialState:{
     // 先从本地取，取不到再初始化
-    token: getToken() || ''
+    token: getToken() || '',
+    userInfo: {}
   },
   // 同步处理方法
   reducers: {
@@ -14,11 +15,14 @@ const loginStore = createSlice({
       state.token = action.payload
       // 存一份到本地
       _setToken(action.payload)
+    },
+    setUserInfo (state,action) {
+      state.userInfo = action.payload
     }
   }
 })
 
-const {setToken} = loginStore.actions;
+const {setToken, setUserInfo} = loginStore.actions;
 // 异步请求
 const fetchUser = (loginForm) => {
   return async (dispatch) => {
@@ -29,8 +33,16 @@ const fetchUser = (loginForm) => {
   }
 }
 
+// 获取用户个人信息的异步
+const fetchUserInfo = () => {
+  return async (dispatch) => {
+    const res = await request.get('/user/profile')
+    dispatch(setUserInfo(res.data))
+  }
+}
+
 const userReducer = loginStore.reducer;
 // 按需导出处理方法
-export {setToken, fetchUser};
+export {setToken, fetchUserInfo, fetchUser};
 // 默认导出
 export default userReducer;

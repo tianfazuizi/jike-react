@@ -4,7 +4,7 @@ import userReducer from './modules/user'
 
 const store = configureStore({
   reducer:{
-    token : userReducer
+    user : userReducer
   }
 })
 
