@@ -1,4 +1,5 @@
-import { Breadcrumb, Card, Form,Input, Button, Select } from "antd"
+import { Breadcrumb, Card, Form,Input, Button, Select, Radio, Upload } from "antd"
+import { PlusOutlined } from "@ant-design/icons"
 import { Link } from "react-router-dom"
 import './index.scss'
 import ReactQuill from 'react-quill'
@@ -19,7 +20,6 @@ const Publish = () => {
   },[])
   // 获取表单数据
   const onfinish = (formData) => {
-    console.log(formData);
     // 按照接口文档的形式处理收集到的表单数据
     const {title, content, channel_id} = formData
     const reqData = {
@@ -34,7 +34,11 @@ const Publish = () => {
     // 调用接口
     createArticleApi(reqData)
   }
-
+  // 处理上传的照片
+  const [imageList, setImageList] = useState()
+  const handleChange = (value) => {
+    setImageList(value.fileList)
+  }
   return (
     <div className="publish">
       <Card title={
@@ -75,6 +79,33 @@ const Publish = () => {
                 value:item.id, label:item.name
               }))}
             />
+          </Form.Item>
+
+          <Form.Item label='封面'>
+              <Form.Item name='type'>
+                <Radio.Group
+                  block
+                  options={[
+                    { value: 1, label: '单图' },
+                    { value: 2, label: '三图' },
+                    { value: 3, label: '无图' },
+                  ]}
+                />
+              </Form.Item>
+              <Upload
+                action="http://geek.itheima.net/v1_0/upload"
+                // 选择文件框的外观样式
+                listType="picture-card"
+                // 控制显示上传列表
+                showUploadList
+                onChange={handleChange}
+                name="image"
+              >
+                <div style={{ marginTop: 8 }}>
+                  {/* '＋'号图标 */}
+                  <PlusOutlined />
+                </div>
+              </Upload>
           </Form.Item>
 
           <Form.Item
