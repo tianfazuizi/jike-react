@@ -23,3 +23,10 @@ export function getArticleListApi (params) {
     params
   })
 }
+// 删除文章
+export function delArticleListApi (id) {
+  return request ({
+    url:`/mp/articles/${id}`,
+    method:'DELETE'
+  })
+}

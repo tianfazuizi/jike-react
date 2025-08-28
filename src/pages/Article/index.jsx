@@ -1,10 +1,10 @@
-import { Card, Breadcrumb, Radio, DatePicker, Select, Form, Button, Table, Tag, Space, Pagination } from "antd"
+import { Card, Breadcrumb, Radio, DatePicker, Select, Form, Button, Table, Tag, Space, Pagination, Popconfirm } from "antd"
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons"
 import { Link } from "react-router-dom"
 import locale from 'antd/es/date-picker/locale/zh_CN'
 import useChannel from "@/hooks/useChannel"
 import { useEffect, useState } from "react"
-import { getArticleListApi } from "@/apis/article"
+import { delArticleListApi, getArticleListApi } from "@/apis/article"
 
 const Article = () => {
   // 获取频道列表
@@ -15,6 +15,13 @@ const Article = () => {
   const status = {
     1:<Tag color="warning">审核中</Tag>,
     2:<Tag color="success">审核通过</Tag>
+  }
+  // 确认删除函数
+  const onConfirm = (data) => {
+    delArticleListApi(data.id)
+    setReqData({
+      ...reqData
+    })
   }
   // 准备列数据
   const columns = [
@@ -61,7 +68,15 @@ const Article = () => {
           <Space size="middle">
             {/* shape 设置按钮形状 */}
             <Button type="primary" shape="circle" icon={<EditOutlined />}/>
-            <Button type="primary" danger shape="circle" icon={<DeleteOutlined />}/>
+            <Popconfirm 
+              title = '是否确认删除' 
+              okText = '确认'
+              cancelText = '取消' 
+              onConfirm={() => onConfirm(data)}
+            >
+              <Button type="primary" danger shape="circle" icon={<DeleteOutlined />}/>
+            </Popconfirm>
+            
           </Space>
         )
       }
@@ -119,6 +134,7 @@ const Article = () => {
   const pageChange = (page) => {
     setReqData({
       ...reqData,
+      // 修改传参依赖项，引发数据重新获取列表渲染
       page
     })
   }
