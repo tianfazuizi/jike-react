@@ -1,12 +1,13 @@
 import { Card, Breadcrumb, Radio, DatePicker, Select, Form, Button, Table, Tag, Space, Pagination, Popconfirm } from "antd"
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import locale from 'antd/es/date-picker/locale/zh_CN'
 import useChannel from "@/hooks/useChannel"
 import { useEffect, useState } from "react"
 import { delArticleListApi, getArticleListApi } from "@/apis/article"
 
 const Article = () => {
+  const navigate = useNavigate()
   // 获取频道列表
   const {channelsList} = useChannel() 
   // 日期范围
@@ -67,7 +68,12 @@ const Article = () => {
         return (
           <Space size="middle">
             {/* shape 设置按钮形状 */}
-            <Button type="primary" shape="circle" icon={<EditOutlined />}/>
+            <Button 
+              type="primary" 
+              shape="circle" 
+              icon={<EditOutlined />}
+              onClick={() => navigate(`/publish?id=${data.id}`)}
+            />
             <Popconfirm 
               title = '是否确认删除' 
               okText = '确认'
@@ -138,6 +144,7 @@ const Article = () => {
       page
     })
   }
+
   return (
     <div className="article">
       <Card title={
@@ -200,7 +207,6 @@ const Article = () => {
             onChange:pageChange
           }}
         />
-        <Pagination align="center" defaultCurrent={1} total={count} />
       </Card>
     </div>
   )

@@ -30,3 +30,10 @@ export function delArticleListApi (id) {
     method:'DELETE'
   })
 }
+// 回显表单数据
+export function getListApi (id) {
+  return request ({
+    url:`/mp/articles/${id}`,
+    method:'GET'
+  })
+}

@@ -1,11 +1,11 @@
 import { Breadcrumb, Card, Form,Input, Button, Select, Radio, Upload, message } from "antd"
 import { PlusOutlined } from "@ant-design/icons"
-import { Link } from "react-router-dom"
+import { Link, useSearchParams } from "react-router-dom"
 import './index.scss'
 import ReactQuill from 'react-quill'
 import "react-quill/dist/quill.snow.css";
-import { createArticleApi } from "@/apis/article";
-import { useState } from "react";
+import { createArticleApi, getListApi } from "@/apis/article";
+import { useEffect, useState } from "react";
 import useChannel from "@/hooks/useChannel"
 
 const Publish = () => {
@@ -39,6 +39,28 @@ const Publish = () => {
   const imageTypeChange = (e) => {
     setImageType(e.target.value)
   }
+  // 通过路由传参的id 回显表单数据
+  const [params] = useSearchParams()
+  const articleId = params.get('id')
+  // 定义表单实例
+  const [form] = Form.useForm()
+  useEffect(() => {
+    const getList = async () => {
+      const res = await getListApi(articleId)
+      // 用于回显数据
+      form.setFieldsValue({
+        ...res.data,
+        type:res.data.cover.type
+      })
+      // 回填图片列表
+      setImageType(res.data.cover.type)
+      // 显示图片
+      setImageList(res.data.cover.images.map(url => {
+        return {url}
+      }))
+    }
+    getList()
+  },[articleId,form])
   return (
     <div className="publish">
       <Card title={
@@ -56,6 +78,7 @@ const Publish = () => {
           // 控制表单属性初始值
           initialValues={{ type: 0 }}
           onFinish={onfinish}
+          form={form}
         >
           <Form.Item
             label="标题"
@@ -104,6 +127,8 @@ const Publish = () => {
                 name="image"
                 disabled={imageType > 0 ? false : true}
                 maxCount={imageType}
+                // 保证回显后图片能显示
+                fileList={imageList}
               >
                 <div style={{ marginTop: 8 }}>
                   {/* '＋'号图标 */}
