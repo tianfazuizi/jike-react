@@ -82,18 +82,40 @@ const Article = () => {
       title: 'wkwebview离线化加载h5资源解决方案'
     }
   ]
+  // 筛选功能
+  // 筛选本质：给请求列表接口传递不同的参数
+  const [reqData, setReqData] = useState({
+    status:'',
+    channel_id:'',
+    begin_pubdate:'',
+    end_pubdate:'',
+    page:1,
+    per_page:4
+  })
   // 获取文章列表
   const [articleList, setArticleList] = useState([])
   // 筛选到的条数
   const [count, setCount] = useState(0)
   useEffect(() => {
     const getarticleList = async () => {
-      const res = await getArticleListApi()
+      const res = await getArticleListApi(reqData)
       setArticleList(res.data.results)
       setCount(res.data.total_count)
     }
     getarticleList()
-  },[])
+  },[reqData])
+
+  const onFinish = (formValue) => {
+    console.log(formValue);
+    setReqData({
+      // 保留reqData 中已有的数据，仅更新需要修改的字段
+      ...reqData,
+      status,
+      channel_id,
+      begin_pubdate:formValue.date[0].format('YYYY-MM-DD'),
+      end_pubdate:formValue.date[1].format('YYYY-MM-DD')
+    })
+  }
   return (
     <div className="article">
       <Card title={
@@ -104,7 +126,7 @@ const Article = () => {
       }
         style={{marginBottom:20}}
       >
-        <Form validateTrigger='onBlur' initialValues={{status:''}}> 
+        <Form validateTrigger='onBlur' initialValues={{status:''}} onFinish={onFinish}> 
           <Form.Item label="状态" name='status'>
             <Radio.Group
               
