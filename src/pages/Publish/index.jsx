@@ -1,4 +1,4 @@
-import { Breadcrumb, Card, Form,Input, Button, Select, Radio, Upload } from "antd"
+import { Breadcrumb, Card, Form,Input, Button, Select, Radio, Upload, message } from "antd"
 import { PlusOutlined } from "@ant-design/icons"
 import { Link } from "react-router-dom"
 import './index.scss'
@@ -20,14 +20,16 @@ const Publish = () => {
   },[])
   // 获取表单数据
   const onfinish = (formData) => {
+    // 检验封面类型imageType是否和实际的图片列表imageList数量相等
+    if(imageList.length !== imageType) return message.warning('封面类型与图片数量不符')
     // 按照接口文档的形式处理收集到的表单数据
     const {title, content, channel_id} = formData
     const reqData = {
       title,
       content,
       cover: {
-        type:0,
-        images:[]
+        type:imageType,
+        images:imageList.map(item => item.response.data.url)
       },
       channel_id
     }
@@ -37,6 +39,8 @@ const Publish = () => {
   // 处理上传的照片
   const [imageList, setImageList] = useState([])
   const handleChange = (value) => {
+    console.log(imageList);
+    
     setImageList(value.fileList)
   }
   // 切换上传图片类型
