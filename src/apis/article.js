@@ -7,3 +7,11 @@ export function getChannelsApi() {
     method:'GET',
   })
 }
+// 提交表单数据
+export function createArticleApi (data) {
+  return request ({
+    url:'/mp/articles?draft=false',
+    method:'POST',
+    data
+  })
+}

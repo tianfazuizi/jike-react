@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 import './index.scss'
 import ReactQuill from 'react-quill'
 import "react-quill/dist/quill.snow.css";
-import { getChannelsApi } from "@/apis/article";
+import { getChannelsApi, createArticleApi } from "@/apis/article";
 import { useEffect, useState } from "react";
 
 const Publish = () => {
@@ -17,7 +17,23 @@ const Publish = () => {
     }
     getChannelsList()
   },[])
-
+  // 获取表单数据
+  const onfinish = (formData) => {
+    console.log(formData);
+    // 按照接口文档的形式处理收集到的表单数据
+    const {title, content, channel_id} = formData
+    const reqData = {
+      title,
+      content,
+      cover: {
+        type:0,
+        images:[]
+      },
+      channel_id
+    }
+    // 调用接口
+    createArticleApi(reqData)
+  }
 
   return (
     <div className="publish">
@@ -34,10 +50,11 @@ const Publish = () => {
           // 定义输入项(如Input、Select等)所在网格列数
           wrapperCol={{ span: 16 }}
           initialValues={{ type: 1 }}
+          onFinish={onfinish}
         >
           <Form.Item
             label="标题"
-            name="headline"
+            name="title"
             rules={[
               { required: true, message: '请输入标题！' },
             ]}
@@ -47,7 +64,7 @@ const Publish = () => {
 
           <Form.Item
             label="频道"
-            name="pindao"
+            name="channel_id"
             rules={[
               { required: true, message: '请选择文章频道' },
             ]}
@@ -62,7 +79,7 @@ const Publish = () => {
 
           <Form.Item
             label="内容"
-            name="area"
+            name="content"
             rules={[
               { required: true, message: '请输入文章内容！' },
             ]}
