@@ -11,6 +11,11 @@ const Article = () => {
   const {channelsList} = useChannel() 
   // 日期范围
   const { RangePicker } = DatePicker
+  // 枚举实现审核判断
+  const status = {
+    1:<Tag color="warning">审核中</Tag>,
+    2:<Tag color="success">审核通过</Tag>
+  }
   // 准备列数据
   const columns = [
     {
@@ -30,7 +35,8 @@ const Article = () => {
     {
       title: '状态',
       dataIndex: 'status',
-      render: data => <Tag color="green">审核通过</Tag>
+      // 也可用三元运算符
+      render: data => status[data]
     },
     {
       title: '发布时间',
@@ -118,7 +124,7 @@ const Article = () => {
             ]}
           >
             {/* 下拉菜单选择频道 */}
-            <Select size="large" placeholder="请选择文章频道" style={{ width: 120 }} 
+            <Select size="middle" placeholder="请选择文章频道" style={{ width: 120 }} 
               options={ channelsList.map(item => ({
                 value:item.id, label:item.name
               }))}
