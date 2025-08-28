@@ -1,6 +1,133 @@
+import { Card, Breadcrumb, Radio, DatePicker, Select, Form, Button, Table, Tag, Space } from "antd"
+import { EditOutlined, DeleteOutlined } from "@ant-design/icons"
+import { Link } from "react-router-dom"
+import locale from 'antd/es/date-picker/locale/zh_CN'
+import useChannel from "@/hooks/useChannel"
+
 const Article = () => {
+  // 获取频道列表
+  const {channelsList} = useChannel() 
+  // 日期范围
+  const { RangePicker } = DatePicker
+  // 准备列数据
+  const columns = [
+    {
+      title: '封面',
+      dataIndex: 'cover',
+      width:120,
+      render:cover => {
+        <img/>
+      }
+    },
+    {
+      title: '标题',
+      dataIndex: 'title',
+      width:220
+    },
+    {
+      title: '状态',
+      dataIndex: 'status',
+      render: data => <Tag color="green">审核通过</Tag>
+    },
+    {
+      title: '发布时间',
+      dataIndex: 'pubdate',
+    },
+    {
+      title: '阅读数',
+      dataIndex: 'read_count',
+    },
+    {
+      title: '评论数',
+      dataIndex: 'comment_count',
+    },
+    {
+      title: '点赞数',
+      dataIndex: 'like_count',
+    },
+    {
+      title: '操作',
+      render: data => {
+        return (
+          <Space size="middle">
+            {/* shape 设置按钮形状 */}
+            <Button type="primary" shape="circle" icon={<EditOutlined />}/>
+            <Button type="primary" danger shape="circle" icon={<DeleteOutlined />}/>
+          </Space>
+        )
+      }
+    },
+  ]
+  // 准备表格数据
+  const data = [
+  {
+    id: '8218',
+    comment_count: 0,
+    cover: {
+      images: [],
+    },
+    like_count: 0,
+    pubdate: '2019-03-11 09:00:00',
+    read_count: 2,
+    status: 2,
+    title: 'wkwebview离线化加载h5资源解决方案'
+  }
+]
   return (
-    <div>this is Article</div>
+    <div className="article">
+      <Card title={
+        <Breadcrumb items={[
+          { title:<Link to='/'>首页</Link> },
+          { title:'文章列表' }
+        ]}/>
+      }
+        style={{marginBottom:20}}
+      >
+        <Form validateTrigger='onBlur' initialValues={{status:''}}> 
+          <Form.Item label="状态" name='status'>
+            <Radio.Group
+              
+              options={[
+                { value: '', label: '全部' },
+                { value: 0, label: '草稿' },
+                { value: 2, label: '审核通过' },
+              ]}
+            />
+          </Form.Item>
+
+          <Form.Item
+            label="频道"
+            name="channel_id"
+            rules={[
+              { required: true, message: '请选择频道' },
+            ]}
+          >
+            {/* 下拉菜单选择频道 */}
+            <Select size="large" placeholder="请选择文章频道" style={{ width: 120 }} 
+              options={ channelsList.map(item => ({
+                value:item.id, label:item.name
+              }))}
+            />
+          </Form.Item>
+              
+          <Form.Item label="日期" name="date">
+            {/* 传入locale属性控制中文显示 */}
+            <RangePicker locale={locale}></RangePicker>
+          </Form.Item>
+
+          <Form.Item label={null} style={{marginLeft:40}}>
+            {/* block 让按钮占据父容器的整个宽度 */}
+            <Button type="primary" htmlType="submit" size="middle">
+            筛选
+            </Button>
+          </Form.Item>
+        </Form>
+      </Card>
+
+      <Card title={'根据筛选条件共查询到 5 条结果'}>
+        <Table rowKey="id" columns={columns} dataSource={data} />
+      </Card>
+    </div>
   )
 }
 

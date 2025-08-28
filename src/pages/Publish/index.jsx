@@ -4,20 +4,13 @@ import { Link } from "react-router-dom"
 import './index.scss'
 import ReactQuill from 'react-quill'
 import "react-quill/dist/quill.snow.css";
-import { getChannelsApi, createArticleApi } from "@/apis/article";
-import { useEffect, useState } from "react";
+import { createArticleApi } from "@/apis/article";
+import { useState } from "react";
+import useChannel from "@/hooks/useChannel"
 
 const Publish = () => {
-  // 获取频道列表
-  const [channelsList,setChannelsList] = useState([])
-  useEffect(() => {
-    // 封装函数，在函数体内调用接口
-    const getChannelsList = async () => {
-      const res = await getChannelsApi()
-      setChannelsList(res.data.channels)
-    }
-    getChannelsList()
-  },[])
+  // 获取频道列表数据
+  const {channelsList} = useChannel()
   // 获取表单数据
   const onfinish = (formData) => {
     // 检验封面类型imageType是否和实际的图片列表imageList数量相等
@@ -39,8 +32,6 @@ const Publish = () => {
   // 处理上传的照片
   const [imageList, setImageList] = useState([])
   const handleChange = (value) => {
-    console.log(imageList);
-    
     setImageList(value.fileList)
   }
   // 切换上传图片类型
@@ -53,7 +44,7 @@ const Publish = () => {
       <Card title={
         // 面包屑：实现导航栏
         <Breadcrumb items={[
-          { title:<Link to='/'>首页</Link>, },
+          { title:<Link to='/'>首页</Link> },
           { title:'发布文章' }
         ]}/>
       }>
