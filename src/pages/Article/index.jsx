@@ -1,4 +1,4 @@
-import { Card, Breadcrumb, Radio, DatePicker, Select, Form, Button, Table, Tag, Space } from "antd"
+import { Card, Breadcrumb, Radio, DatePicker, Select, Form, Button, Table, Tag, Space, Pagination } from "antd"
 import { EditOutlined, DeleteOutlined } from "@ant-design/icons"
 import { Link } from "react-router-dom"
 import locale from 'antd/es/date-picker/locale/zh_CN'
@@ -106,7 +106,6 @@ const Article = () => {
   },[reqData])
 
   const onFinish = (formValue) => {
-    console.log(formValue);
     setReqData({
       // 保留reqData 中已有的数据，仅更新需要修改的字段
       ...reqData,
@@ -114,6 +113,13 @@ const Article = () => {
       channel_id,
       begin_pubdate:formValue.date[0].format('YYYY-MM-DD'),
       end_pubdate:formValue.date[1].format('YYYY-MM-DD')
+    })
+  }
+  // 分页跳转
+  const pageChange = (page) => {
+    setReqData({
+      ...reqData,
+      page
     })
   }
   return (
@@ -168,7 +174,17 @@ const Article = () => {
       </Card>
 
       <Card title={`根据筛选条件共查询到 ${count || 1} 条结果`}>
-        <Table rowKey="id" columns={columns} dataSource={articleList || data} />
+        <Table rowKey="id" columns={columns} dataSource={articleList || data} 
+          pagination={{
+            align:"center", 
+            defaultCurrent:1, 
+            total:count, 
+            // 每页条数
+            pageSize: reqData.per_page,
+            onChange:pageChange
+          }}
+        />
+        <Pagination align="center" defaultCurrent={1} total={count} />
       </Card>
     </div>
   )
