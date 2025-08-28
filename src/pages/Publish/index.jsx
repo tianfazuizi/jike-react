@@ -35,9 +35,14 @@ const Publish = () => {
     createArticleApi(reqData)
   }
   // 处理上传的照片
-  const [imageList, setImageList] = useState()
+  const [imageList, setImageList] = useState([])
   const handleChange = (value) => {
     setImageList(value.fileList)
+  }
+  // 切换上传图片类型
+  const [imageType, setImageType] = useState(0)
+  const imageTypeChange = (e) => {
+    setImageType(e.target.value)
   }
   return (
     <div className="publish">
@@ -53,7 +58,8 @@ const Publish = () => {
           labelCol={{ span: 4 }}
           // 定义输入项(如Input、Select等)所在网格列数
           wrapperCol={{ span: 16 }}
-          initialValues={{ type: 1 }}
+          // 控制表单属性初始值
+          initialValues={{ type: 0 }}
           onFinish={onfinish}
         >
           <Form.Item
@@ -85,10 +91,11 @@ const Publish = () => {
               <Form.Item name='type'>
                 <Radio.Group
                   block
+                  onChange={imageTypeChange}
                   options={[
                     { value: 1, label: '单图' },
-                    { value: 2, label: '三图' },
-                    { value: 3, label: '无图' },
+                    { value: 3, label: '三图' },
+                    { value: 0, label: '无图' },
                   ]}
                 />
               </Form.Item>
@@ -100,6 +107,8 @@ const Publish = () => {
                 showUploadList
                 onChange={handleChange}
                 name="image"
+                disabled={imageType > 0 ? false : true}
+                maxCount={imageType}
               >
                 <div style={{ marginTop: 8 }}>
                   {/* '＋'号图标 */}
