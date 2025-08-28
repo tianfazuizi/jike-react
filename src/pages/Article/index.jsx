@@ -3,6 +3,8 @@ import { EditOutlined, DeleteOutlined } from "@ant-design/icons"
 import { Link } from "react-router-dom"
 import locale from 'antd/es/date-picker/locale/zh_CN'
 import useChannel from "@/hooks/useChannel"
+import { useEffect, useState } from "react"
+import { getArticleListApi } from "@/apis/article"
 
 const Article = () => {
   // 获取频道列表
@@ -16,7 +18,8 @@ const Article = () => {
       dataIndex: 'cover',
       width:120,
       render:cover => {
-        <img/>
+        const imageUrl = '@/assets/atu.png'
+        return <img src={imageUrl || img404} width={80} height={60} alt="" />
       }
     },
     {
@@ -60,19 +63,31 @@ const Article = () => {
   ]
   // 准备表格数据
   const data = [
-  {
-    id: '8218',
-    comment_count: 0,
-    cover: {
-      images: [],
-    },
-    like_count: 0,
-    pubdate: '2019-03-11 09:00:00',
-    read_count: 2,
-    status: 2,
-    title: 'wkwebview离线化加载h5资源解决方案'
-  }
-]
+    {
+      id: '8218',
+      comment_count: 0,
+      cover: {
+        images: [],
+      },
+      like_count: 0,
+      pubdate: '2019-03-11 09:00:00',
+      read_count: 2,
+      status: 2,
+      title: 'wkwebview离线化加载h5资源解决方案'
+    }
+  ]
+  // 获取文章列表
+  const [articleList, setArticleList] = useState([])
+  // 筛选到的条数
+  const [count, setCount] = useState(0)
+  useEffect(() => {
+    const getarticleList = async () => {
+      const res = await getArticleListApi()
+      setArticleList(res.data.results)
+      setCount(res.data.total_count)
+    }
+    getarticleList()
+  },[])
   return (
     <div className="article">
       <Card title={
@@ -124,8 +139,8 @@ const Article = () => {
         </Form>
       </Card>
 
-      <Card title={'根据筛选条件共查询到 5 条结果'}>
-        <Table rowKey="id" columns={columns} dataSource={data} />
+      <Card title={`根据筛选条件共查询到 ${count || 1} 条结果`}>
+        <Table rowKey="id" columns={columns} dataSource={articleList || data} />
       </Card>
     </div>
   )

@@ -15,3 +15,11 @@ export function createArticleApi (data) {
     data
   })
 }
+// 获取文章列表
+export function getArticleListApi (params) {
+  return request ({
+    url:'/mp/articles',
+    method:'GET',
+    params
+  })
+}
