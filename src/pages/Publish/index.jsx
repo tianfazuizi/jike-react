@@ -4,7 +4,7 @@ import { Link, useSearchParams } from "react-router-dom"
 import './index.scss'
 import ReactQuill from 'react-quill'
 import "react-quill/dist/quill.snow.css";
-import { createArticleApi, getListApi } from "@/apis/article";
+import { createArticleApi, getListApi, newArticleApi } from "@/apis/article";
 import { useEffect, useState } from "react";
 import useChannel from "@/hooks/useChannel"
 
@@ -22,12 +22,23 @@ const Publish = () => {
       content,
       cover: {
         type:imageType,
-        images:imageList.map(item => item.response.data.url)
+        images:imageList.map(item => {
+          if(item.response){
+            return item.response.data.url
+          }else{
+            return item.url
+          }
+        })
       },
       channel_id
     }
-    // 调用接口
-    createArticleApi(reqData)
+    if(articleId){
+      // 有id调用更新接口
+      newArticleApi({...reqData,id:articleId})
+    }else{
+      // 调用新增接口
+      createArticleApi(reqData)
+    }
   }
   // 处理上传的照片
   const [imageList, setImageList] = useState([])

@@ -37,3 +37,11 @@ export function getListApi (id) {
     method:'GET'
   })
 }
+// 更新文章
+export function newArticleApi (data) {
+  return request ({
+    url:`/mp/articles/${data.id}?draft=false`,
+    method:'PUT',
+    data
+  })
+}
