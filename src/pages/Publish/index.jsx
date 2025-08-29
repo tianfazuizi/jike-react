@@ -45,6 +45,7 @@ const Publish = () => {
   // 定义表单实例
   const [form] = Form.useForm()
   useEffect(() => {
+    // 定义回填函数
     const getList = async () => {
       const res = await getListApi(articleId)
       // 用于回显数据
@@ -59,7 +60,9 @@ const Publish = () => {
         return {url}
       }))
     }
-    getList()
+    if(articleId){
+      getList()
+    }
   },[articleId,form])
   return (
     <div className="publish">
@@ -67,7 +70,8 @@ const Publish = () => {
         // 面包屑：实现导航栏
         <Breadcrumb items={[
           { title:<Link to='/'>首页</Link> },
-          { title:'发布文章' }
+          // 有 id 就是导航栏编辑文字
+          { title:`${articleId ? '编辑' : '发布'}文章` }
         ]}/>
       }>
         <Form validateTrigger='onBlur'
